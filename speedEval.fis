@@ -1,0 +1,47 @@
+[System]
+Name='speedEval'
+Type='mamdani'
+Version=2.0
+NumInputs=2
+NumOutputs=1
+NumRules=9
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='weather'
+Range=[0 10]
+NumMFs=3
+MF1='clear':'trimf',[0 0 4]
+MF2='rainy':'trimf',[2 5 8]
+MF3='foggy':'trimf',[6 10 10]
+
+[Input2]
+Name='roadType'
+Range=[0 10]
+NumMFs=3
+MF1='urban':'trimf',[0 0 4]
+MF2='rural':'trimf',[2 5 8]
+MF3='highway':'trimf',[6 10 10]
+
+[Output1]
+Name='speedStatus'
+Range=[30 100]
+NumMFs=3
+MF1='slow':'trimf',[30 40 50]
+MF2='moderate':'trimf',[50 60 70]
+MF3='fast':'trimf',[80 90 100]
+
+[Rules]
+1 1, 2 (1) : 1
+2 1, 1 (1) : 1
+3 1, 1 (1) : 1
+1 2, 2 (1) : 1
+2 2, 1 (1) : 1
+3 2, 1 (1) : 1
+1 3, 3 (1) : 1
+2 3, 2 (1) : 1
+3 3, 2 (1) : 1
